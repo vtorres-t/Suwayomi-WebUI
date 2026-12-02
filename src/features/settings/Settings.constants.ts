@@ -74,6 +74,7 @@ export const SERVER_SETTINGS_METADATA_DEFAULT: MetadataServerSettings = {
 
     // browse
     hideLibraryEntries: false,
+    hideSourceCategories: [],
     browseLanguages: getDefaultLanguages(),
     showNsfw: true,
     lastUsedSourceId: null,

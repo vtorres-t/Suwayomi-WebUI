@@ -107,6 +107,7 @@ const useSourceManga = (
     filters: IPos[],
     initialPages: number,
     hideLibraryEntries: boolean,
+    hideSourceCategories: number[],
     mangaId?: MangaIdInfo['id'],
 ): [
     AbortableApolloUseMutationPaginatedResponse<GetSourceMangasFetchMutation, GetSourceMangasFetchMutationVariables>[0],
@@ -177,9 +178,24 @@ const useSourceManga = (
 
         pages.forEach((page, index) => {
             const pageItems = page.data?.fetchSourceManga?.mangas ?? [];
-            const nonLibraryPageItems = pageItems.filter(
-                (item) => item.id !== mangaId && (!hideLibraryEntries || !item.inLibrary),
-            );
+            const nonLibraryPageItems = pageItems.filter((item) => {
+                if (item.id === mangaId) {
+                    return false;
+                }
+
+                if (hideLibraryEntries && item.inLibrary) {
+                    return false;
+                }
+
+                if (
+                    hideSourceCategories.length > 0 &&
+                    item.categories?.nodes?.some((category) => hideSourceCategories.includes(category.id))
+                ) {
+                    return false;
+                }
+
+                return true;
+            });
             const uniqueItems = getUniqueMangas([...allItems, ...nonLibraryPageItems]);
 
             const isLastPage = !isPageLoading && pages.length === index + 1;
@@ -233,7 +249,7 @@ export function SourceMangas() {
     } = useLocation<RouteStateSourceBrowse>().state ?? STABLE_EMPTY_OBJECT;
 
     const {
-        settings: { hideLibraryEntries },
+        settings: { hideLibraryEntries, hideSourceCategories },
     } = useMetadataServerSettings();
 
     const [sourceGridLayout] = useLocalStorage('source-grid-layout', GridLayout.Compact);
@@ -297,7 +313,16 @@ export function SourceMangas() {
     const [
         loadPage,
         { data, error, isLoading: loading, size: lastPageNum, abortRequest, filteredOutAllItemsOfFetchedPage },
-    ] = useSourceManga(sourceId, contentType, query, filtersToApply, 1, hideLibraryEntries, mangaId);
+    ] = useSourceManga(
+        sourceId,
+        contentType,
+        query,
+        filtersToApply,
+        1,
+        hideLibraryEntries,
+        hideSourceCategories,
+        mangaId,
+    );
     currentAbortRequest.current = abortRequest;
     const mangas = data?.fetchSourceManga?.mangas ?? STABLE_EMPTY_ARRAY;
     const hasNextPage = !!data?.fetchSourceManga?.hasNextPage;

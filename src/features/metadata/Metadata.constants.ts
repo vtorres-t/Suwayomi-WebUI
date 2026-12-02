@@ -141,6 +141,9 @@ export const APP_METADATA: Record<
     hideLibraryEntries: {
         convert: convertToBoolean,
     },
+    hideSourceCategories: {
+        convert: convertToObject<number[]>,
+    },
     updateProgressAfterReading: {
         convert: convertToBoolean,
     },
@@ -494,6 +497,7 @@ export const GLOBAL_METADATA_KEYS: AppMetadataKeys[] = [
 
     // browse
     'hideLibraryEntries',
+    'hideSourceCategories',
     'browseLanguages',
     'showNsfw',
     'lastUsedSourceId',
