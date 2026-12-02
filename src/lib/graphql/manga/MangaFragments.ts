@@ -31,6 +31,11 @@ export const MANGA_BASE_FIELDS = gql`
                 name
             }
         }
+        trackRecords {
+            nodes {
+                id
+            }
+        }
         initialized
         sourceId
     }

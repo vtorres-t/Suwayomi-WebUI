@@ -44,6 +44,11 @@ type MangaCardBaseProps = Pick<MangaTypeGql, 'id' | 'title' | 'sourceId' | 'inLi
                 name: string;
             }[];
         };
+        trackRecords?: {
+            nodes: {
+                id: number;
+            }[];
+        };
         firstUnreadChapter?:
             | (ChapterIdInfo &
                   ChapterSourceOrderInfo &

@@ -509,6 +509,10 @@ export type ChapterUpdateListFieldsFragment = {
             __typename: 'CategoryNodeList';
             nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
         };
+        trackRecords: {
+            __typename: 'TrackRecordNodeList';
+            nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+        };
         chapters: { __typename: 'ChapterNodeList'; totalCount: number };
     };
 };
@@ -546,6 +550,10 @@ export type ChapterHistoryListFieldsFragment = {
         categories: {
             __typename: 'CategoryNodeList';
             nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+        };
+        trackRecords: {
+            __typename: 'TrackRecordNodeList';
+            nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
         };
         chapters: { __typename: 'ChapterNodeList'; totalCount: number };
     };
@@ -864,6 +872,10 @@ export type GetChaptersUpdatesQuery = {
                     __typename: 'CategoryNodeList';
                     nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
                 };
+                trackRecords: {
+                    __typename: 'TrackRecordNodeList';
+                    nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+                };
                 chapters: { __typename: 'ChapterNodeList'; totalCount: number };
             };
         }>;
@@ -926,6 +938,10 @@ export type GetChaptersHistoryQuery = {
                 categories: {
                     __typename: 'CategoryNodeList';
                     nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+                };
+                trackRecords: {
+                    __typename: 'TrackRecordNodeList';
+                    nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
                 };
                 chapters: { __typename: 'ChapterNodeList'; totalCount: number };
             };
@@ -1026,6 +1042,10 @@ export type DownloadTypeFieldsFragment = {
             __typename: 'CategoryNodeList';
             nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
         };
+        trackRecords: {
+            __typename: 'TrackRecordNodeList';
+            nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+        };
     };
 };
 
@@ -1071,6 +1091,10 @@ export type DownloadStatusFieldsFragment = {
             categories: {
                 __typename: 'CategoryNodeList';
                 nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+            };
+            trackRecords: {
+                __typename: 'TrackRecordNodeList';
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
             };
         };
     }>;
@@ -1123,6 +1147,10 @@ export type DownloadUpdatesFieldsFragment = {
                 categories: {
                     __typename: 'CategoryNodeList';
                     nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+                };
+                trackRecords: {
+                    __typename: 'TrackRecordNodeList';
+                    nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
                 };
             };
         };
@@ -1179,6 +1207,10 @@ export type ClearDownloaderMutation = {
                     categories: {
                         __typename: 'CategoryNodeList';
                         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+                    };
+                    trackRecords: {
+                        __typename: 'TrackRecordNodeList';
+                        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
                     };
                 };
             }>;
@@ -1272,6 +1304,10 @@ export type DequeueChapterDownloadMutation = {
                         __typename: 'CategoryNodeList';
                         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
                     };
+                    trackRecords: {
+                        __typename: 'TrackRecordNodeList';
+                        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+                    };
                 };
             }>;
             directoryStats: { __typename: 'DirectoryStats'; availableSpacePretty: string; folderSizePretty: string };
@@ -1329,6 +1365,10 @@ export type DequeueChapterDownloadsMutation = {
                     categories: {
                         __typename: 'CategoryNodeList';
                         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+                    };
+                    trackRecords: {
+                        __typename: 'TrackRecordNodeList';
+                        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
                     };
                 };
             }>;
@@ -1388,6 +1428,10 @@ export type EnqueueChapterDownloadMutation = {
                         __typename: 'CategoryNodeList';
                         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
                     };
+                    trackRecords: {
+                        __typename: 'TrackRecordNodeList';
+                        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+                    };
                 };
             }>;
             directoryStats: { __typename: 'DirectoryStats'; availableSpacePretty: string; folderSizePretty: string };
@@ -1445,6 +1489,10 @@ export type EnqueueChapterDownloadsMutation = {
                     categories: {
                         __typename: 'CategoryNodeList';
                         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+                    };
+                    trackRecords: {
+                        __typename: 'TrackRecordNodeList';
+                        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
                     };
                 };
             }>;
@@ -1504,6 +1552,10 @@ export type ReorderChapterDownloadMutation = {
                         __typename: 'CategoryNodeList';
                         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
                     };
+                    trackRecords: {
+                        __typename: 'TrackRecordNodeList';
+                        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+                    };
                 };
             }>;
             directoryStats: { __typename: 'DirectoryStats'; availableSpacePretty: string; folderSizePretty: string };
@@ -1561,6 +1613,10 @@ export type ReorderChapterDownloadsMutation = {
                     categories: {
                         __typename: 'CategoryNodeList';
                         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+                    };
+                    trackRecords: {
+                        __typename: 'TrackRecordNodeList';
+                        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
                     };
                 };
             }>;
@@ -1640,6 +1696,10 @@ export type GetDownloadStatusQuery = {
                     __typename: 'CategoryNodeList';
                     nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
                 };
+                trackRecords: {
+                    __typename: 'TrackRecordNodeList';
+                    nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+                };
             };
         }>;
         directoryStats: { __typename: 'DirectoryStats'; availableSpacePretty: string; folderSizePretty: string };
@@ -1698,6 +1758,10 @@ export type DownloadStatusSubscription = {
                     categories: {
                         __typename: 'CategoryNodeList';
                         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+                    };
+                    trackRecords: {
+                        __typename: 'TrackRecordNodeList';
+                        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
                     };
                 };
             };
@@ -2099,6 +2163,7 @@ export type MangaBaseFieldsFragment = {
         __typename: 'CategoryNodeList';
         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
     };
+    trackRecords: { __typename: 'TrackRecordNodeList'; nodes: Array<{ __typename: 'TrackRecordType'; id: number }> };
 };
 
 export type MangaChapterStatFieldsFragment = {
@@ -2150,7 +2215,11 @@ export type MangaReaderFieldsFragment = {
     } | null;
     meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
     chapters: { __typename: 'ChapterNodeList'; totalCount: number };
-    trackRecords: { __typename: 'TrackRecordNodeList'; totalCount: number };
+    trackRecords: {
+        __typename: 'TrackRecordNodeList';
+        totalCount: number;
+        nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+    };
     categories: {
         __typename: 'CategoryNodeList';
         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
@@ -2229,6 +2298,7 @@ export type MangaMigrationFieldsFragment = {
         __typename: 'CategoryNodeList';
         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
     };
+    trackRecords: { __typename: 'TrackRecordNodeList'; nodes: Array<{ __typename: 'TrackRecordType'; id: number }> };
     firstUnreadChapter: {
         __typename: 'ChapterType';
         id: number;
@@ -2321,6 +2391,7 @@ export type MangaLibraryDuplicateScreenFieldsFragment = {
         __typename: 'CategoryNodeList';
         nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
     };
+    trackRecords: { __typename: 'TrackRecordNodeList'; nodes: Array<{ __typename: 'TrackRecordType'; id: number }> };
     chapters: { __typename: 'ChapterNodeList'; totalCount: number };
 };
 
@@ -2707,7 +2778,11 @@ export type GetMangaReaderQuery = {
         } | null;
         meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
         chapters: { __typename: 'ChapterNodeList'; totalCount: number };
-        trackRecords: { __typename: 'TrackRecordNodeList'; totalCount: number };
+        trackRecords: {
+            __typename: 'TrackRecordNodeList';
+            totalCount: number;
+            nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+        };
         categories: {
             __typename: 'CategoryNodeList';
             nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
@@ -2836,6 +2911,10 @@ export type GetMangasBaseQuery = {
             categories: {
                 __typename: 'CategoryNodeList';
                 nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+            };
+            trackRecords: {
+                __typename: 'TrackRecordNodeList';
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
             };
         }>;
         pageInfo: {
@@ -2968,6 +3047,10 @@ export type GetMangasDuplicatesQuery = {
                 __typename: 'CategoryNodeList';
                 nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
             };
+            trackRecords: {
+                __typename: 'TrackRecordNodeList';
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+            };
             chapters: { __typename: 'ChapterNodeList'; totalCount: number };
         }>;
         pageInfo: {
@@ -3010,6 +3093,10 @@ export type GetMigratableSourceMangasQuery = {
             categories: {
                 __typename: 'CategoryNodeList';
                 nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+            };
+            trackRecords: {
+                __typename: 'TrackRecordNodeList';
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
             };
             firstUnreadChapter: {
                 __typename: 'ChapterType';
@@ -4019,6 +4106,10 @@ export type GetSourceMangasFetchMutation = {
                 __typename: 'CategoryNodeList';
                 nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
             };
+            trackRecords: {
+                __typename: 'TrackRecordNodeList';
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
+            };
         }>;
     } | null;
 };
@@ -4047,6 +4138,10 @@ export type GetMigrationSourceMangasFetchMutation = {
             categories: {
                 __typename: 'CategoryNodeList';
                 nodes: Array<{ __typename: 'CategoryType'; id: number; name: string }>;
+            };
+            trackRecords: {
+                __typename: 'TrackRecordNodeList';
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number }>;
             };
             firstUnreadChapter: {
                 __typename: 'ChapterType';

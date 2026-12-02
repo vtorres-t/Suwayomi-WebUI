@@ -15,6 +15,7 @@ import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import { useMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
+import SyncIcon from '@mui/icons-material/Sync';
 
 const BadgeContainer = styled('div')(({ theme }) => ({
     display: 'flex',
@@ -32,6 +33,7 @@ export const MangaBadges = ({
     inLibraryIndicator,
     updateLibraryState,
     isInLibrary,
+    hasTracker,
     categories,
     readChaptersCount,
     downloadChaptersCount,
@@ -41,6 +43,7 @@ export const MangaBadges = ({
     inLibraryIndicator?: boolean;
     updateLibraryState: () => void;
     isInLibrary: boolean;
+    hasTracker: boolean;
     categories?: { id: number; name: string }[];
     readChaptersCount?: number;
     downloadChaptersCount?: number;
@@ -100,6 +103,22 @@ export const MangaBadges = ({
                             </Typography>
                         ))}
                 </>
+            )}
+            {mode === 'source' && hasTracker && (
+                <CustomTooltip title={t`Tracked`}>
+                    <Typography
+                        className="source-manga-library-state-indicator"
+                        sx={{
+                            backgroundColor: 'info.dark',
+                            color: 'info.contrastText',
+                            p: 0.3,
+                            display: 'flex',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <SyncIcon sx={{ fontSize: '1rem' }} />
+                    </Typography>
+                </CustomTooltip>
             )}
             {((showReadChaptersBadge && mode === 'default') || mode === 'duplicate') &&
                 (readChaptersCount ?? 0) > 0 && (

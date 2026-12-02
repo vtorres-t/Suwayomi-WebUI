@@ -207,6 +207,7 @@ export const MangaCard = memo((props: MangaCardProps) => {
                             <MangaBadges
                                 inLibraryIndicator={inLibraryIndicator}
                                 isInLibrary={isInLibrary}
+                                hasTracker={(manga.trackRecords?.nodes?.length ?? 0) > 0}
                                 categories={manga.categories?.nodes}
                                 readChaptersCount={readChaptersCount}
                                 downloadChaptersCount={downloadCount}
