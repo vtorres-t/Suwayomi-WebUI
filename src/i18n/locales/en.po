@@ -2086,6 +2086,10 @@ msgstr "Hidden"
 msgid "Hide entries already in library"
 msgstr "Hide entries already in library"
 
+#: src/features/browse/screens/BrowseSettings.tsx
+msgid "Hide entries from categories"
+msgstr "Hide entries from categories"
+
 #: src/features/history/screens/HistorySettings.tsx
 msgid "Hide history"
 msgstr "Hide history"

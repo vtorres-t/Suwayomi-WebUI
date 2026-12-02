@@ -1300,6 +1300,10 @@ msgstr "Oculto"
 msgid "Hide entries already in library"
 msgstr "Ocultar entradas en biblioteca"
 
+#: src/features/browse/screens/BrowseSettings.tsx
+msgid "Hide entries from categories"
+msgstr "Ocultar entradas de categorias"
+
 #: src/features/history/screens/HistorySettings.tsx
 msgid "Hide history"
 msgstr "Ocultar historial"
