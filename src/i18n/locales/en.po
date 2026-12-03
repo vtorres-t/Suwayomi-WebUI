@@ -25,7 +25,7 @@ msgstr "— State: {0}"
 msgid "{0, plural, one {# chapter} other {# chapters}}"
 msgstr "{0, plural, one {# chapter} other {# chapters}}"
 
-#. placeholder {0}: downloadSettings.autoDownloadNewChaptersLimit
+#. placeholder {0}: userSettings.autoDownloadNewChaptersLimit
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "{0, plural, one {# Chapter} other {# Chapters}}"
 msgstr "{0, plural, one {# Chapter} other {# Chapters}}"
@@ -35,7 +35,7 @@ msgstr "{0, plural, one {# Chapter} other {# Chapters}}"
 msgid "{0, plural, one {# day} other {# days}}"
 msgstr "{0, plural, one {# day} other {# days}}"
 
-#. placeholder {0}: downloadSettings.maxDownloadsInParallel
+#. placeholder {0}: serverSettings.maxDownloadsInParallel
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "{0, plural, one {# Download} other {# Downloads}}"
 msgstr "{0, plural, one {# Download} other {# Downloads}}"
@@ -2480,6 +2480,10 @@ msgstr "Loading server settings…"
 msgid "Loading theme fonts…"
 msgstr "Loading theme fonts…"
 
+#: src/base/AppInitializer.ts
+msgid "Loading user settings…"
+msgstr "Loading user settings…"
+
 #: src/base/components/settings/SelectSetting.tsx
 msgid "Loading…"
 msgstr "Loading…"
@@ -4223,6 +4227,10 @@ msgstr "Unable to load server settings"
 msgid "Unable to load sources"
 msgstr "Unable to load sources"
 
+#: src/base/AppInitializer.ts
+msgid "Unable to load user settings"
+msgstr "Unable to load user settings"
+
 #: src/features/migration/MigrationManager.ts
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Understood"
@@ -4359,6 +4367,10 @@ msgstr "Use the latest released version."
 #: src/features/settings/Settings.constants.ts
 msgid "Use the version that was delivered with the server release"
 msgstr "Use the version that was delivered with the server release"
+
+#: src/features/backup/Backup.constants.ts
+msgid "User settings"
+msgstr "User settings"
 
 #: src/base/components/modals/LoginDialog.tsx
 #: src/features/authentication/screens/LoginPage.tsx
