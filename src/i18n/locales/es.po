@@ -2006,7 +2006,7 @@ msgstr "Búsqueda inexacta"
 
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Match the library search even with typos or words in a different order, and show the closest matches first"
-msgstr "Hacer coincidir la búsqueda en la biblioteca incluso con errores tipográficos o palabras en un orden distinto, y mostrar primero los resultados más cercanos"
+msgstr "Hace coincidir búsquedas en biblioteca con errores tipográficos o palabras en orden distinto, y muestra los resultados más cercanos"
 
 #: src/features/chapter/components/cards/ChapterCard.tsx
 #: src/features/manga/components/MangaOptionButton.tsx
