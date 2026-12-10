@@ -32,6 +32,7 @@ const TRACKER_MAP: Record<number, string> = {
     4: 'Shikimori',
     5: 'Bangumi',
     7: 'MangaUpdates',
+    11: 'MangaBaka',
 };
 
 const RelatedMangaCard = ({ item }: { item: RelatedMangaFieldsFragment }) => (
