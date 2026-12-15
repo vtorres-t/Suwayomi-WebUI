@@ -48,6 +48,7 @@ import { applyStyles } from '@/base/utils/ApplyStyles.ts';
 import { CustomIconButton } from '@/base/components/buttons/CustomIconButton.tsx';
 import { Sources } from '@/features/source/services/Sources.ts';
 import type { SourceIdInfo } from '@/features/source/Source.types.ts';
+import { SourceContentType } from '@/features/source/Source.types.ts';
 import { Thumbnail } from '@/features/manga/components/details/Thumbnail.tsx';
 import { DescriptionGenre } from '@/features/manga/components/details/DescriptionGenre.tsx';
 import { SearchLink } from '@/features/manga/components/details/SearchLink.tsx';
@@ -59,6 +60,7 @@ import { copyToClipboard } from '@/lib/HelperFunctions.ts';
 import { ClipBoardGuard } from '@/base/components/guard/ClipBoardGuard.tsx';
 import { Notifications } from '@/base/notification/Notifications.ts';
 import { Link as RouterLink } from 'react-router-dom';
+import { AppRoutes } from '@/base/AppRoute.constants.ts';
 
 const DetailsWrapper = styled('div')(({ theme }) => ({
     display: 'flex',
@@ -283,7 +285,8 @@ export const MangaDetails = ({
                                 manga.source?.id ? (
                                     <Link
                                         component={RouterLink}
-                                        to={`/sources/${manga.source.id}`}
+                                        to={AppRoutes.sources.children.browse.path(manga.source.id)}
+                                        state={{ contentType: SourceContentType.LATEST }}
                                         color="inherit"
                                         underline="hover"
                                     >
