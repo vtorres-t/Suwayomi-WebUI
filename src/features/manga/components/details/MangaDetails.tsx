@@ -283,7 +283,7 @@ export const MangaDetails = ({
                                 manga.source?.id ? (
                                     <Link
                                         component={RouterLink}
-                                        to={`/sources/${manga.source.id}?tab=latest`}
+                                        to={`/sources/${manga.source.id}`}
                                         color="inherit"
                                         underline="hover"
                                     >
