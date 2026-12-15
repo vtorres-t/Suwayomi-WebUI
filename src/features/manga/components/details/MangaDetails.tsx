@@ -58,6 +58,7 @@ import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import { copyToClipboard } from '@/lib/HelperFunctions.ts';
 import { ClipBoardGuard } from '@/base/components/guard/ClipBoardGuard.tsx';
 import { Notifications } from '@/base/notification/Notifications.ts';
+import { Link as RouterLink } from 'react-router-dom';
 
 const DetailsWrapper = styled('div')(({ theme }) => ({
     display: 'flex',
@@ -276,7 +277,23 @@ export const MangaDetails = ({
                             />
                         )}
                         <Metadata title={t`Status`} value={t(MANGA_STATUS_TO_TRANSLATION[manga.status])} />
-                        <Metadata title={t`Source`} value={getSourceName(manga.source)} />
+                        <Metadata
+                            title={t`Source`}
+                            value={
+                                manga.source?.id ? (
+                                    <Link
+                                        component={RouterLink}
+                                        to={`/sources/${manga.source.id}?tab=latest`}
+                                        color="inherit"
+                                        underline="hover"
+                                    >
+                                        {getSourceName(manga.source)}
+                                    </Link>
+                                ) : (
+                                    getSourceName(manga.source)
+                                )
+                            }
+                        />
                         <Metadata
                             title={t`Chapter`}
                             value={Mangas.getChaptersReadAndDownloadedAndTotal(manga as any)}
