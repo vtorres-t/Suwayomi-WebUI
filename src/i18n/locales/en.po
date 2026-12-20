@@ -1619,6 +1619,11 @@ msgstr "Download limit"
 msgid "Download failure — {mangaTitle}: {chapterTitle}"
 msgstr "Download failure — {mangaTitle}: {chapterTitle}"
 
+#: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
+#: src/features/downloads/components/DownloadQueueChapterCard.tsx
+msgid "Download failure — {mangaTitle}: {chapterTitle}"
+msgstr "Download failure — {mangaTitle}: {chapterTitle}"
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Download location"
 msgstr "Download location"
