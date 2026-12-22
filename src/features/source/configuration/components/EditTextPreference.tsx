@@ -52,7 +52,7 @@ export function EditTextPreference(props: EditTextPreferenceProps) {
             <ListItemButton onClick={() => setDialogOpen(true)}>
                 <ListItemText primary={title} secondary={summary} />
             </ListItemButton>
-            <Dialog open={dialogOpen} onClose={handleDialogCancel}>
+            <Dialog open={dialogOpen} onClose={handleDialogCancel} fullWidth maxWidth="md">
                 <DialogTitle>{dialogTitle}</DialogTitle>
                 <DialogContent>
                     <DialogContentText>{dialogMessage}</DialogContentText>
@@ -62,6 +62,9 @@ export function EditTextPreference(props: EditTextPreferenceProps) {
                         id="name"
                         type="text"
                         fullWidth
+                        multiline
+                        minRows={2}
+                        maxRows={8}
                         value={internalCurrentValue}
                         onChange={(e) => setInternalCurrentValue(e.target.value)}
                     />
