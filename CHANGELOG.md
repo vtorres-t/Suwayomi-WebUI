@@ -16,11 +16,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- (**Global**) Abort normal requests after 20s, backup file requests after 10m and image requests after 90s
 - (**Global**) Force the navigation bar to be collapsed on smaller devices
 - (**Global/Manga/Chapter**) Show app context menu on the first right click and the native context menu on the second right click
 - (**Manga**) Show the `Default` category in the category selection dialog
 - (**Migration**) Use the bulk migration flow for single entry migrations
 - (**Settings**) Show settings as "two-pane layout" on large screens
+- (**Reader**) Resume chapters based on their last read page in case the chapter got opened directly via it's url and not from within the app
+- (**Reader**) Always resume chapters based on the current position when refreshing the app from within the reader
 
 ### Fixed
 
